@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sugar Rush Maze - Reino Açucarado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="bg-particles"></canvas>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen">
+        <h1 class="title">Sugar Rush Maze</h1>
+        <button id="start-btn" class="btn">Jogar</button>
+    </div>
+
+    <!-- Character Selection -->
+    <div id="char-select" class="screen hidden">
+        <h2 style="margin-bottom: 1rem; color: white;">Escolha qual doce será</h2>
+        <div class="char-grid">
+            <div class="char-card" data-char="brigadeirinho">
+                <img src="brigadeirinho.png" alt="Brigadeirinho">
+                <h3>Brigadeirinho</h3>
+            </div>
+            <div class="char-card" data-char="bolinho">
+                <img src="bolinho.png" alt="Bolinho">
+                <h3>Bolinho</h3>
+            </div>
+            <div class="char-card" data-char="sorvetinho">
+                <img src="sorvetinho.png" alt="Sorvetinho">
+                <h3>Sorvetinho</h3>
+            </div>
+            <div class="char-card" data-char="balinha">
+                <img src="balinha.png" alt="Balinha">
+                <h3>Balinha</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+        <div id="hud">
+            <div class="hud-item">Level: <span id="level-val">1</span></div>
+            <div id="lives-container">
+                <div class="heart"></div>
+                <div class="heart"></div>
+                <div class="heart"></div>
+            </div>
+            <div class="hud-item">Score: <span id="score-val">0</span></div>
+            <div class="hud-item">
+                <div class="jump-bar-container">
+                    <div id="jump-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-container">
+            <canvas id="game-canvas" width="600" height="600"></canvas>
+        </div>
+
+        <div id="mobile-controls">
+            <div class="dpad">
+                <div class="joy-btn" style="grid-area: up" id="ctrl-up">↑</div>
+                <div class="joy-btn" style="grid-area: left" id="ctrl-left">←</div>
+                <div class="joy-btn" style="grid-area: right" id="ctrl-right">→</div>
+                <div class="joy-btn" style="grid-area: down" id="ctrl-down">↓</div>
+            </div>
+            <div id="jump-btn-mobile">PULO</div>
+        </div>
+    </div>
+
+    <!-- Game Over / Victory -->
+    <div id="end-screen" class="screen hidden">
+        <h2 id="end-title" class="title">Game Over</h2>
+        <p id="end-score" style="font-size: 2rem; margin-bottom: 2rem;">Pontuação: 0</p>
+        <button id="restart-btn" class="btn">Reiniciar</button>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
